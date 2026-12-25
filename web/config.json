@@ -1,0 +1,4 @@
+{
+  "core": ["^KS11", "^KQ11", "^IXIC", "^GSPC", "^DJI", "^NDX", "^VIX", "DX-Y.NYB", "^TNX", "KRW=X", "BTC-USD"],
+  "watch": ["005930.KS", "000660.KS", "229200.KS", "NVDA", "GOOGL", "AAPL", "TSLA", "TQQQ", "QLD", "SSO", "SOXL", "BTC-USD", "ETH-USD"]
+}

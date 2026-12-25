@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>주식 타점 대시보드</title>
+<meta name="claude:search" content="한국·미국 주식과 코인의 매수·매도 타점을 보는 개인용 대시보드. 종목을 고르면 판단 점수, 진입가·손절가·목표가, 캔들 차트, 공포탐욕 지수, 전략별 백테스트를 보여 준다. 어두운 배경의 휴대폰용 트레이딩 화면. 주식 차트 앱, 매매 신호판.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <p id="load" role="status">시세를 불러오는 중입니다</p>
+  <div id="body" hidden>
+    <section id="verdict" aria-live="polite"></section>
+    <section id="quote"></section>
+    <section id="watch">
+      <div id="chips" class="row"></div>
+      <form id="find" class="row"><input id="q" type="search" autocomplete="off" placeholder="종목명, 6자리 코드, 티커" aria-label="종목 검색"><button>검색</button></form>
+      <div id="found" class="row"></div>
+    </section>
+    <section id="chartbox">
+      <h2>차트와 가격 기준</h2>
+      <div id="tf" class="seg" role="group" aria-label="봉 단위"></div>
+      <div class="row"><span class="lab">전략</span><div id="strat" class="row"></div></div>
+      <div class="row"><span class="lab">기간</span><div id="span" class="row"></div></div>
+      <div class="row"><span class="lab">표시</span><div id="show" class="row"></div></div>
+      <div id="chart"><svg role="img" aria-label="캔들 차트와 RSI"></svg><div id="tip" hidden></div></div>
+      <div class="row between"><div class="row" id="pan"></div><small id="range"></small></div>
+      <div id="legend" class="row"></div>
+    </section>
+    <section id="plan"></section>
+    <section id="size">
+      <h2>몇 주를 살까</h2>
+      <div class="two">
+        <label>총 투자금 (<span id="cur"></span>)<input id="cash" inputmode="decimal"></label>
+        <label>한 번에 감수할 손실 (%)<input id="risk" inputmode="decimal"></label>
+      </div>
+      <div id="sizeout"></div>
+    </section>
+    <section id="card"></section>
+    <section id="test"></section>
+    <section id="goal">
+      <h2>적립식으로 목표 금액까지</h2>
+      <p style="margin-bottom:12px">TQQQ 등을 매달 같은 금액으로 샀을 때 목표까지 걸린 시간입니다. 과거의 모든 시작월을 하나씩 대입했습니다.</p>
+      <div class="two">
+        <label>매달 적립액 (만원)<input id="monthly" inputmode="decimal"></label>
+        <label>목표 금액 (만원)<input id="target" inputmode="decimal"></label>
+      </div>
+      <div class="row" id="era" style="margin:12px 0"></div>
+      <div id="goalout"></div>
+    </section>
+    <section id="market"></section>
+    <section id="fear"></section>
+    <section id="recent"></section>
+    <footer>
+      <p>기술적 지표를 정리한 참고 자료이며 투자 권유가 아닙니다. 과거 성과는 앞으로의 수익을 보장하지 않습니다.</p>
+      <p>시세: 야후 파이낸스(비공식 API, 지연 가능). 판단·탈출/회복 단계·공포탐욕은 이 대시보드가 자체 계산한 값입니다.</p>
+    </footer>
+  </div>
+</main>
+<div id="bar"><button id="reload">새로고침</button><div id="auto" class="row"></div><small id="stamp"></small></div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
